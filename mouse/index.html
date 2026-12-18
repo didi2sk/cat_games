@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Myška pre mačky</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#c9a56b;touch-action:none;user-select:none;cursor:crosshair}
+  canvas{display:block;width:100vw;height:100vh}
+  #hud{position:fixed;top:12px;left:16px;color:#fff;font:bold 28px system-ui;text-shadow:0 2px 4px #000;pointer-events:none}
+  #hint{position:fixed;bottom:12px;width:100%;text-align:center;color:#000a;font:16px system-ui;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">🐭 0</div>
+<div id="hint">Chyť myšku labkou · F alebo dvojklik = celá obrazovka</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),hud=document.getElementById('hud');
+let W,H,dpr;
+function resize(){dpr=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+addEventListener('resize',resize);resize();
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const SIZE=50;
+let score=0, parts=[], holes=[];
+const mouse={};
+
+function makeHoles(){
+  holes=[[.1,.15],[.9,.2],[.12,.85],[.88,.8],[.5,.5]].map(([x,y])=>({x:x*W,y:y*H}));
+}
+makeHoles(); addEventListener('resize',makeHoles);
+
+function spawn(){
+  const h=holes[Math.floor(Math.random()*holes.length)];
+  Object.assign(mouse,{x:h.x,y:h.y,a:Math.random()*7,speed:0,state:'run',timer:0,
+    dur:0,hole:null,wob:0,alpha:1,peek:0});
+  startRun();
+}
+function startRun(){
+  mouse.state='run'; mouse.timer=0;
+  mouse.dur=0.4+Math.random()*0.8;
+  mouse.speed=200+Math.random()*350+score*4;
+  // smer k náhodnému bodu
+  mouse.a=Math.atan2(Math.random()*H-mouse.y,Math.random()*W-mouse.x);
+}
+function startFreeze(){mouse.state='freeze';mouse.timer=0;mouse.dur=0.3+Math.random()*0.7;}
+function startHole(h){mouse.state='hide';mouse.timer=0;mouse.dur=0.8+Math.random()*1.2;mouse.x=h.x;mouse.y=h.y;}
+spawn();
+
+function update(dt){
+  mouse.timer+=dt; mouse.wob+=dt*20;
+  if(mouse.state==='run'){
+    mouse.a+=Math.sin(mouse.wob*.3)*dt*1.5;
+    mouse.x+=Math.cos(mouse.a)*mouse.speed*dt;
+    mouse.y+=Math.sin(mouse.a)*mouse.speed*dt;
+    if(mouse.x<SIZE||mouse.x>W-SIZE){mouse.a=Math.PI-mouse.a;mouse.x=clamp(mouse.x,SIZE,W-SIZE);}
+    if(mouse.y<SIZE||mouse.y>H-SIZE){mouse.a=-mouse.a;mouse.y=clamp(mouse.y,SIZE,H-SIZE);}
+    // blízko diery? občas sa schová
+    for(const h of holes){
+      if(Math.hypot(h.x-mouse.x,h.y-mouse.y)<50 && Math.random()<dt*3){startHole(h);break;}
+    }
+    if(mouse.timer>mouse.dur) Math.random()<.5?startFreeze():startRun();
+  } else if(mouse.state==='freeze'){
+    if(mouse.timer>mouse.dur) startRun();
+  } else if(mouse.state==='hide'){
+    if(mouse.timer>mouse.dur){ mouse.peek=1; mouse.state='peek'; mouse.timer=0; mouse.dur=0.6+Math.random()*.6;}
+  } else if(mouse.state==='peek'){
+    if(mouse.timer>mouse.dur){ mouse.state='run'; startRun(); }
+  }
+  parts=parts.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;return (p.t+=dt)<0.7});
+}
+
+function drawHoles(){
+  for(const h of holes){
+    ctx.fillStyle='#3a2a14';ctx.beginPath();ctx.ellipse(h.x,h.y,46,28,0,0,7);ctx.fill();
+    ctx.fillStyle='#1d1409';ctx.beginPath();ctx.ellipse(h.x,h.y+4,38,20,0,0,7);ctx.fill();
+  }
+}
+function drawMouse(){
+  if(mouse.state==='hide') return;
+  ctx.save();ctx.translate(mouse.x,mouse.y);
+  if(mouse.state==='peek'){
+    // len hlava s ušami vykukuje z diery
+    ctx.fillStyle='#8a8a92';ctx.beginPath();ctx.arc(0,-6,20,Math.PI,0);ctx.fill();
+    ctx.beginPath();ctx.arc(-14,-22,10,0,7);ctx.arc(14,-22,10,0,7);ctx.fill();
+    ctx.fillStyle='#f4b6c2';ctx.beginPath();ctx.arc(-14,-22,6,0,7);ctx.arc(14,-22,6,0,7);ctx.fill();
+    ctx.fillStyle='#000';ctx.beginPath();ctx.arc(-7,-10,3,0,7);ctx.arc(7,-10,3,0,7);ctx.fill();
+    ctx.restore();return;
+  }
+  ctx.rotate(mouse.a);
+  const run=mouse.state==='run', s=SIZE/50;
+  // chvost
+  ctx.strokeStyle='#e9a3b2';ctx.lineWidth=4*s;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-34*s,0);
+  ctx.quadraticCurveTo(-55*s,(run?Math.sin(mouse.wob)*14:6)*s,-75*s,(run?Math.cos(mouse.wob)*10:-4)*s);ctx.stroke();
+  // telo
+  ctx.fillStyle='#8a8a92';ctx.beginPath();ctx.ellipse(0,0,36*s,22*s,0,0,7);ctx.fill();
+  // hlava
+  ctx.beginPath();ctx.ellipse(30*s,0,18*s,14*s,0,0,7);ctx.fill();
+  // uši
+  ctx.beginPath();ctx.arc(22*s,-14*s,10*s,0,7);ctx.arc(22*s,14*s,10*s,0,7);ctx.fill();
+  ctx.fillStyle='#f4b6c2';ctx.beginPath();ctx.arc(22*s,-14*s,6*s,0,7);ctx.arc(22*s,14*s,6*s,0,7);ctx.fill();
+  // nos a oči
+  ctx.beginPath();ctx.arc(47*s,0,4*s,0,7);ctx.fill();
+  ctx.fillStyle='#000';ctx.beginPath();ctx.arc(34*s,-6*s,2.5*s,0,7);ctx.arc(34*s,6*s,2.5*s,0,7);ctx.fill();
+  ctx.restore();
+}
+function draw(){
+  ctx.fillStyle='#c9a56b';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#00000010';for(let x=0;x<W;x+=80)ctx.fillRect(x,0,3,H);
+  drawHoles();drawMouse();
+  for(const p of parts){ctx.globalAlpha=1-p.t/.7;ctx.fillStyle='#fff';ctx.font='24px system-ui';ctx.fillText(p.s,p.x,p.y);}
+  ctx.globalAlpha=1;
+}
+
+addEventListener('pointerdown',e=>{
+  if(mouse.state==='hide') return;
+  const hitR=mouse.state==='peek'?35:SIZE*1.2;
+  if(Math.hypot(e.clientX-mouse.x,e.clientY-mouse.y)<hitR){
+    for(let i=0;i<8;i++){const a=Math.random()*7,v=100+Math.random()*200;
+      parts.push({x:mouse.x,y:mouse.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-200,t:0,s:['⭐','🧀','✨'][i%3]});}
+    hud.textContent='🐭 '+(++score);
+    squeak(); spawn();
+  }
+});
+
+let ac;
+function squeak(){
+  try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.type='triangle';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(900,t+.12);
+    g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);
+    o.connect(g).connect(ac.destination);o.start();o.stop(t+.15);}catch(e){}
+}
+
+function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
+addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')fs();});
+addEventListener('dblclick',fs);
+
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
