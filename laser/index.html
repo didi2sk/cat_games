@@ -23,7 +23,7 @@ function resize(){dpr=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*
 function makeBg(){
   bg=document.createElement('canvas');bg.width=W*dpr;bg.height=H*dpr;
   const g=bg.getContext('2d');g.scale(dpr,dpr);const r=rng(3);
-  // tmavý parketový rybí vzor
+  // dark parquet floor
   const ph=Math.max(34,H/20),pl=ph*4;
   for(let row=0,y=0;y<H;row++,y+=ph){
     for(let x=-((row*pl*.5)%pl);x<W;x+=pl){
@@ -35,14 +35,14 @@ function makeBg(){
       g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=2;g.strokeRect(x,y,pl,ph);
     }
   }
-  // koberec
+  // rug
   const rx=W*.18,ry=H*.2,rw=W*.64,rh=H*.6,rr=Math.min(rw,rh)*.1;
   g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=24;g.shadowOffsetY=8;
   g.fillStyle='#2a2f4a';g.beginPath();g.roundRect(rx,ry,rw,rh,rr);g.fill();g.restore();
   g.strokeStyle='#5a6290';g.lineWidth=4;g.beginPath();g.roundRect(rx+16,ry+16,rw-32,rh-32,rr);g.stroke();
   g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=1;
   for(let i=0;i<500;i++){const x=rx+r()*rw,y=ry+r()*rh;g.beginPath();g.moveTo(x,y);g.lineTo(x+(r()-.5)*10,y+(r()-.5)*10);g.stroke();}
-  // klbko vlny a pelech v rohu
+  // ball of yarn in the corner
   const bx=W*.88,by=H*.84;
   g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(bx+6,by+10,34,10,0,0,7);g.fill();
   const yb=g.createRadialGradient(bx-10,by-10,3,bx,by,34);yb.addColorStop(0,'#e05a7a');yb.addColorStop(1,'#8a2144');
@@ -88,7 +88,7 @@ function draw(){
   ctx.drawImage(bg,0,0,W,H);
   if(dot.hidden)return;
   ctx.globalCompositeOperation='lighter';
-  // osvetlenie podlahy okolo bodu
+  // light on the floor around the dot
   const L=ctx.createRadialGradient(dot.x,dot.y,0,dot.x,dot.y,280);
   L.addColorStop(0,'rgba(255,50,40,.28)');L.addColorStop(1,'rgba(255,0,0,0)');
   ctx.fillStyle=L;ctx.fillRect(dot.x-280,dot.y-280,560,560);
