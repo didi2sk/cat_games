@@ -94,6 +94,7 @@ function makeBg(){
 
 const dot={x:0,y:0,tx:0,ty:0,mode:'dart',timer:0,dur:1,hidden:0,sx:0,sy:0,ang:0};
 let trail=[],sparks=[];
+let ac,noiseBuf;
 function pickTarget(){
   const r=Math.random();if(dot.mode==='hide')chirp(500,1600,.15,.06,panOf(dot.tx),'sine');dot.timer=0;dot.sx=dot.x;dot.sy=dot.y;dot.hidden=0;
   if(r<.35){dot.mode='dart';dot.dur=.25+Math.random()*.35;whoosh(700,3200,dot.dur,.12,panOf(dot.x));
@@ -165,7 +166,6 @@ addEventListener('pointerdown',e=>{
   const a=Math.random()*Math.PI*2,d=250+Math.random()*400;
   dot.tx=clamp(dot.x+Math.cos(a)*d,30,W-30);dot.ty=clamp(dot.y+Math.sin(a)*d,30,H-30);
 });
-let ac,noiseBuf;
 function audio(){
   if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();
     noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);
