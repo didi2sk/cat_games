@@ -141,5 +141,7 @@ let last=performance.now();
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 </script>
+<a href="../" id="back" style="position:fixed;top:12px;right:16px;font:bold 22px system-ui;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;text-decoration:none">☰ Menu</a>
+<script>addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.fullscreenElement)location.href="../"});</script>
 </body>
 </html>

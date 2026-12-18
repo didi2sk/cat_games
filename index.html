@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Hry pre mačky</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#1e1b2e;color:#fff;font-family:system-ui,sans-serif;user-select:none}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:3vh 3vw}
+  h1{margin:0;font-size:clamp(28px,5vw,56px);text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3vw;width:min(1100px,100%)}
+  a.card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    aspect-ratio:1;border-radius:28px;text-decoration:none;color:#fff;font-size:clamp(20px,2.4vw,30px);font-weight:700;
+    box-shadow:0 8px 24px #0006;transition:transform .15s}
+  a.card:hover,a.card:focus,a.card:active{transform:scale(1.06);outline:none}
+  a.card span{font-size:clamp(64px,9vw,120px);line-height:1}
+  .bugs{background:#2b6a35}.laser{background:#8b1f2a}.mouse{background:#a8742c}
+  #hint{color:#ffffff88;font-size:16px}
+</style>
+</head>
+<body>
+<h1>🐾 Hry pre mačky</h1>
+<div class="grid">
+  <a class="card bugs" href="bugs/"><span>🐞</span>Chrobaky</a>
+  <a class="card laser" href="laser/"><span>🔴</span>Laser</a>
+  <a class="card mouse" href="mouse/"><span>🐭</span>Myška</a>
+</div>
+<div id="hint">Klikni na hru · v hre: F alebo dvojklik = celá obrazovka · Esc = menu</div>
+<script>
+// Esc v hrách vráti do menu (pridané cez menu-back.js), tu len celá obrazovka
+addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F'){
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}});
+</script>
+</body>
+</html>
