@@ -9,5 +9,6 @@ Fullscreen HTML/JS games for cats. Open `index.html` (or the GitHub Pages site) 
 - `fish/` – koi swim around a pond with lily pads and caustic light. Tap a fish to catch it; nearby fish dart away. Splashes, ripples and swimming sounds included.
 - `butterflies/` – colourful butterflies flutter over a sunny flower meadow, land on flowers and take off again. Tap one to catch it (sparkles + a little chime). Wing-flap sounds follow the movement.
 - `birds/` – side view of a garden: robins, blue tits, sparrows, cardinals and finches fly in, land on tree branches, the feeder, the fence and the wire, hop and peck, then fly off. Tap a bird to catch it (feathers + a squawk). Wing flaps and tweets included.
+- `yarn/` – two balls of yarn roll around a knitted blanket, trailing thread and a loose end. Tap near a ball (or swipe across it) to kick it, bounce it off the walls and into the wicker basket to score. Boings, clacks and rolling sounds included.
 
 In every game: `F` or double-click = fullscreen. Sound starts after the first tap/key press (browser rule).
