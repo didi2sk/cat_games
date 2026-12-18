@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Hry pre mačky</title>
+<title>Games for Cats</title>
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#1e1b2e;color:#fff;font-family:system-ui,sans-serif;user-select:none}
@@ -20,15 +20,15 @@
 </style>
 </head>
 <body>
-<h1>🐾 Hry pre mačky</h1>
+<h1>🐾 Games for Cats</h1>
 <div class="grid">
-  <a class="card bugs" href="bugs/"><span>🐞</span>Chrobaky</a>
+  <a class="card bugs" href="bugs/"><span>🐞</span>Bugs</a>
   <a class="card laser" href="laser/"><span>🔴</span>Laser</a>
-  <a class="card mouse" href="mouse/"><span>🐭</span>Myška</a>
+  <a class="card mouse" href="mouse/"><span>🐭</span>Mouse</a>
 </div>
-<div id="hint">Klikni na hru · v hre: F alebo dvojklik = celá obrazovka · Esc = menu</div>
+<div id="hint">Tap a game · in a game: F or double-click = fullscreen · Esc = menu</div>
 <script>
-// Esc v hrách vráti do menu (pridané cez menu-back.js), tu len celá obrazovka
+// F toggles fullscreen (Esc inside a game returns to this menu)
 addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F'){
   if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}});
 </script>

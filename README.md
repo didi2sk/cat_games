@@ -1,8 +1,10 @@
 # cat_games
-Cat games
 
-## Hry
-- `index.html` – úvodné menu na výber hry (Esc v hre = späť do menu).
-- `bugs/` – chrobaky behajú po celej obrazovke, mačka ich chytá labkou (myš/dotyk). Otvor `bugs/index.html`, `F` alebo dvojklik = celá obrazovka.
-- `laser/` – červený laserový bod, ktorý šprintuje, stojí, kľučkuje a občas zmizne. Ťuk na bod = iskry a uskočí.
-- `mouse/` – myška behá po podlahe, zastavuje sa, chowá sa do dier a vykúka. Chyť ju labkou, po každom chytení je rýchlejšia.
+Fullscreen HTML/JS games for cats. Open `index.html` (or the GitHub Pages site) and pick a game.
+
+- `index.html` – start menu (Esc inside a game = back to the menu).
+- `bugs/` – bugs scurry across a grassy lawn; the cat catches them with a paw (mouse/touch). Skittering sounds follow the movement.
+- `laser/` – a red laser dot that darts, waits, wanders and sometimes vanishes. Tap it for sparks; it jumps away.
+- `mouse/` – a mouse runs on a wooden floor, freezes, hides in holes and peeks out. Catch it – it gets faster every time. Footsteps and squeaks included.
+
+In every game: `F` or double-click = fullscreen. Sound starts after the first tap/key press (browser rule).
