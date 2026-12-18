@@ -7,5 +7,6 @@ Fullscreen HTML/JS games for cats. Open `index.html` (or the GitHub Pages site) 
 - `laser/` – a red laser dot that darts, waits, wanders and sometimes vanishes. Tap it for sparks; it jumps away.
 - `mouse/` – a mouse runs on a wooden floor, freezes, hides in holes and peeks out. Catch it – it gets faster every time. Footsteps and squeaks included.
 - `fish/` – koi swim around a pond with lily pads and caustic light. Tap a fish to catch it; nearby fish dart away. Splashes, ripples and swimming sounds included.
+- `butterflies/` – colourful butterflies flutter over a sunny flower meadow, land on flowers and take off again. Tap one to catch it (sparkles + a little chime). Wing-flap sounds follow the movement.
 
 In every game: `F` or double-click = fullscreen. Sound starts after the first tap/key press (browser rule).
