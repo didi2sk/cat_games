@@ -60,7 +60,7 @@ function makeBg(){
   v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,15,0,.45)');g.fillStyle=v;g.fillRect(0,0,W,H);
 }
 
-const COUNT=6,SIZE=38;
+const COUNT=6,SIZE=38;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let score=0,bugs=[],splats=[],parts=[];
 function newBug(){
   const speed=140+Math.random()*220,edge=Math.floor(Math.random()*4);
@@ -85,6 +85,7 @@ function update(dt){
     if(b.y<SIZE){b.y=SIZE;b.a=-b.a}
     if(b.y>H-SIZE){b.y=H-SIZE;b.a=-b.a}
   }
+  updateBoss(dt);
   splats=splats.filter(s=>(s.t+=dt)<2.5);
   parts=parts.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=600*dt;return(p.t+=dt)<.6});
 }
@@ -98,9 +99,9 @@ function legs(b,n,len,spread,col){
 }
 function eyeDot(x,y,r){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
 function drawBug(b){
-  ctx.save();ctx.translate(b.x+4,b.y+7);ctx.rotate(b.a);
+  const k=b.scale||1;ctx.save();ctx.translate(b.x+4*k,b.y+7*k);ctx.rotate(b.a);ctx.scale(k,k);
   ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,0,30,21,0,0,7);ctx.fill();ctx.restore();
-  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);
+  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);ctx.scale(k,k);
   if(b.type===0){ // ladybug
     legs(b,3,24,10,'#1a1a1a');
     ctx.strokeStyle='#111';ctx.lineWidth=1.6;
@@ -135,21 +136,53 @@ function drawBug(b){
   ctx.restore();
 }
 
+// the big bug that crosses the whole screen now and then (3 hits, worth 5 points)
+let boss=null,bossTimer=10+Math.random()*8;
+function spawnBoss(){
+  const e=Math.floor(Math.random()*4),m=150,r=()=>.2+Math.random()*.6;
+  let x,y,a;
+  if(e===0){x=-m;y=H*r();a=(Math.random()-.5)*.5;}
+  else if(e===1){x=W+m;y=H*r();a=Math.PI+(Math.random()-.5)*.5;}
+  else if(e===2){x=W*r();y=-m;a=Math.PI/2+(Math.random()-.5)*.5;}
+  else{x=W*r();y=H+m;a=-Math.PI/2+(Math.random()-.5)*.5;}
+  boss={x,y,a,speed:Math.max(W,H)*.22,wob:0,type:Math.random()<.5?1:2,scale:3,hp:3,flash:0,st:0,dots:[]};
+  chirp(140,60,.6,.12,panOf(clamp(x,0,W)),'sawtooth');
+}
+function updateBoss(dt){
+  if(!boss){bossTimer-=dt;if(bossTimer<=0)spawnBoss();return;}
+  boss.wob+=dt*6;boss.flash=Math.max(0,boss.flash-dt);
+  boss.x+=Math.cos(boss.a)*boss.speed*dt;boss.y+=Math.sin(boss.a)*boss.speed*dt;
+  boss.st+=dt;if(boss.st>.24){boss.st=0;tick(170,.1,.2,panOf(boss.x),1.2);}
+  if(boss.x<-260||boss.x>W+260||boss.y<-260||boss.y>H+260){boss=null;bossTimer=12+Math.random()*12;}
+}
 function draw(){
   ctx.drawImage(bg,0,0,W,H);
   for(const s of splats){
     const k=s.t/2.5;ctx.globalAlpha=(1-k)*.9;ctx.fillStyle=s.col;
-    ctx.beginPath();ctx.arc(s.x,s.y,17,0,7);ctx.fill();
-    for(const d of s.drops){ctx.beginPath();ctx.arc(s.x+d[0],s.y+d[1],d[2],0,7);ctx.fill();}
+    ctx.beginPath();ctx.arc(s.x,s.y,17*(s.k||1),0,7);ctx.fill();
+    for(const d of s.drops){ctx.beginPath();ctx.arc(s.x+d[0]*(s.k||1),s.y+d[1]*(s.k||1),d[2]*(s.k||1),0,7);ctx.fill();}
   }
   ctx.globalAlpha=1;
   for(const b of bugs)drawBug(b);
+  if(boss){drawBug(boss);if(boss.flash>0){ctx.globalAlpha=boss.flash/.15*.55;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(boss.x,boss.y,SIZE*2.2,0,7);ctx.fill();ctx.globalAlpha=1;}}
   for(const p of parts){ctx.globalAlpha=1-p.t/.6;ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,6,6);}
   ctx.globalAlpha=1;
 }
 
 const COLS=['#8dbd2f','#b6d84a','#6fae2a'];
 function hit(x,y){
+  if(boss&&Math.hypot(boss.x-x,boss.y-y)<SIZE*3.2){
+    boss.hp--;boss.flash=.15;chirp(220,90,.15,.15,panOf(x),'square');tick(300,.12,.2,panOf(x),1);
+    for(let k=0;k<8;k++){const a=Math.random()*7,v=100+Math.random()*250;parts.push({x:boss.x,y:boss.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-150,t:0,col:COLS[boss.type]});}
+    if(boss.hp<=0){
+      const drops=Array.from({length:12},()=>{const a=Math.random()*7,d=14+Math.random()*24;return[Math.cos(a)*d,Math.sin(a)*d,2+Math.random()*5]});
+      splats.push({x:boss.x,y:boss.y,t:0,col:COLS[boss.type],drops,k:3});
+      for(let k=0;k<40;k++){const a=Math.random()*7,v=100+Math.random()*400;parts.push({x:boss.x,y:boss.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-200,t:0,col:COLS[boss.type]});}
+      score+=5;hud.textContent='🐞 '+score;whoosh(1500,200,.5,.25,panOf(boss.x));chirp(200,700,.25,.12,panOf(boss.x),'square');
+      boss=null;bossTimer=12+Math.random()*12;
+    }
+    return;
+  }
   for(let i=bugs.length-1;i>=0;i--){
     const b=bugs[i];
     if(Math.hypot(b.x-x,b.y-y)<SIZE*1.3){
