@@ -202,7 +202,7 @@ function audio(){
   return ac;
 }
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);
-const panOf=x=>Math.max(-1,Math.min(1,x/W*2-1));
+function panOf(x){return Math.max(-1,Math.min(1,x/W*2-1));}
 function out(g,pan){const p=ac.createStereoPanner?ac.createStereoPanner():null;
   if(p){p.pan.value=pan||0;g.connect(p).connect(ac.destination);}else g.connect(ac.destination);}
 function tick(freq,dur,vol,pan,q){
