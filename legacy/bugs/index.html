@@ -13,7 +13,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud">🐞 0</div>
+<div id="hud">Score: 0</div>
 <div id="hint">Tap the bugs · F or double-click = fullscreen</div>
 <script src="../poly.js"></script>
 <script>function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
@@ -1051,7 +1051,7 @@ function hit(x, y) {
         });
       }
       score += 5;
-      hud.textContent = '🐞 ' + score;
+      hud.textContent = 'Score: ' + score;
       whoosh(1500, 200, .5, .25, panOf(boss.x));
       chirp(200, 700, .25, .12, panOf(boss.x), 'square');
       boss = null;
@@ -1090,7 +1090,7 @@ function hit(x, y) {
         });
       }
       bugs[_i26] = mkBug();
-      hud.textContent = '🐞 ' + ++score;
+      hud.textContent = 'Score: ' + ++score;
       beep();
       return;
     }
@@ -1210,7 +1210,7 @@ function loop(t) {
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);</script>
-<a href="../index.html" id="back" style="position:fixed;top:12px;right:16px;font:bold 22px system-ui;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;text-decoration:none;cursor:pointer">☰ Menu</a>
+<a href="../index.html" id="back" style="position:fixed;top:12px;right:16px;font:bold 22px system-ui;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;text-decoration:none;cursor:pointer">Menu</a>
 <script>addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !document.fullscreenElement) location.href="../index.html";
 });</script>

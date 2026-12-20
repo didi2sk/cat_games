@@ -13,7 +13,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud">🐟 0</div>
+<div id="hud">Score: 0</div>
 <div id="hint">Catch the fish with your paw · F or double-click = fullscreen</div>
 <script src="../poly.js"></script>
 <script>function _callSpread(a, e, l) { return a.apply(e, l); }
@@ -833,7 +833,7 @@ addEventListener('pointerdown', function (e) {
       ripple(f.x, f.y, 120 * SC, 1.8);
       whoosh(2200, 500, .35, .2, panOf(f.x));
       chirp(300, 950, .12, .1, panOf(f.x), 'sine');
-      hud.textContent = '🐟 ' + ++score;
+      hud.textContent = 'Score: ' + ++score;
       fishes[i] = newFish();
     } else if (Math.hypot(f.x - x, f.y - y) < 240 * SC) {
       // nearby fish flee
@@ -940,7 +940,7 @@ function loop(t) {
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);</script>
-<a href="../index.html" id="back" style="position:fixed;top:12px;right:16px;font:bold 22px system-ui;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;text-decoration:none;cursor:pointer">☰ Menu</a>
+<a href="../index.html" id="back" style="position:fixed;top:12px;right:16px;font:bold 22px system-ui;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;text-decoration:none;cursor:pointer">Menu</a>
 <script>addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !document.fullscreenElement) location.href="../index.html";
 });</script>

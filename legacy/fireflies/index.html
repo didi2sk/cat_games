@@ -13,7 +13,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud">✨ 0</div>
+<div id="hud">Score: 0</div>
 <div id="hint">Catch the fireflies and fill the jar · F or double-click = fullscreen</div>
 <script src="../poly.js"></script>
 <script>function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, i, u = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { u = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: u = !1 }; }, e: function e(r) { a = !0, i = r; }, f: function f() { try { if (!u) { var r = _n.return; if (null != r && (r = r.call(_n), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (a) throw i; } } }; }
@@ -648,7 +648,7 @@ addEventListener('pointerdown', function (e) {
       x: f.x,
       y: f.y
     });
-    hud.textContent = '✨ ' + ++caught;
+    hud.textContent = 'Score: ' + ++caught;
     chirp(1500, 2300, .1, .07, panOf(f.x), 'sine');
     tick(5000, .12, .05, panOf(f.x), 2);
   } else {
@@ -770,7 +770,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);</script>
-<a href="../index.html" id="back" style="position:fixed;top:12px;right:16px;font:bold 22px system-ui;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;text-decoration:none;cursor:pointer">☰ Menu</a>
+<a href="../index.html" id="back" style="position:fixed;top:12px;right:16px;font:bold 22px system-ui;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;text-decoration:none;cursor:pointer">Menu</a>
 <script>addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !document.fullscreenElement) location.href="../index.html";
 });</script>

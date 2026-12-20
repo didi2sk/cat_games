@@ -13,7 +13,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud">🧶 0</div>
+<div id="hud">Score: 0</div>
 <div id="hint">Bat the yarn into the basket · tap near a ball to kick it · F or double-click = fullscreen</div>
 <script src="../poly.js"></script>
 <script>function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
@@ -549,7 +549,7 @@ function update(dt) {
   });
 }
 function score_(b) {
-  hud.textContent = '🧶 ' + ++score;
+  hud.textContent = 'Score: ' + ++score;
   for (var i = 0; i < 36; i++) {
     var _a = Math.random() * 7,
       v = 150 + Math.random() * 400;
@@ -1004,7 +1004,7 @@ function loop(t) {
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);</script>
-<a href="../index.html" id="back" style="position:fixed;top:12px;right:16px;font:bold 22px system-ui;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;text-decoration:none;cursor:pointer">☰ Menu</a>
+<a href="../index.html" id="back" style="position:fixed;top:12px;right:16px;font:bold 22px system-ui;color:#fff;background:#0008;padding:6px 14px;border-radius:14px;text-decoration:none;cursor:pointer">Menu</a>
 <script>addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !document.fullscreenElement) location.href="../index.html";
 });</script>

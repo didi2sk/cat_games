@@ -16,6 +16,10 @@
   if(!document.exitFullscreen)document.exitFullscreen=document.webkitExitFullscreen||function(){};
   // low resolution canvas = much faster on an old tablet
   try{Object.defineProperty(window,'devicePixelRatio',{value:1,configurable:true});}catch(e){}
+  if(!P.setLineDash)P.setLineDash=function(){};
+  if(!P.getLineDash)P.getLineDash=function(){return [];};
+  // show errors on screen so problems on the tablet can be diagnosed
+  window.onerror=function(m,u,l){var d=document.getElementById('__err');if(!d){d=document.createElement('div');d.id='__err';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#000c;color:#ff8;font:14px monospace;padding:6px;white-space:pre-wrap';(document.body||document.documentElement).appendChild(d);}d.textContent+=m+' ('+String(u).split('/').slice(-2).join('/')+':'+l+')\n';};
   // canvas ellipse
   if(!P.ellipse||F)P.ellipse=function(x,y,rx,ry,rot,a0,a1,ccw){
     this.save();this.translate(x,y);this.rotate(rot);this.scale(rx,ry);this.arc(0,0,1,a0,a1,ccw);this.restore();};
