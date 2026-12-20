@@ -5,6 +5,15 @@
   if(!Array.from||F)Array.from=function(a,f){var o=[],n=a.length!=null?a.length:0,i;if(a.length==null&&typeof a==='object'&&a.length===undefined){n=0;}for(i=0;i<n;i++)o.push(f?f(a[i],i):a[i]);return o;};
   if(!Math.hypot||F)Math.hypot=function(){var s=0,i;for(i=0;i<arguments.length;i++)s+=arguments[i]*arguments[i];return Math.sqrt(s);};
   if(!Math.sign||F)Math.sign=function(x){x=+x;return x>0?1:x<0?-1:x;};
+  if(!Math.imul||F)Math.imul=function(a,b){var ah=(a>>>16)&65535,al=a&65535,bh=(b>>>16)&65535,bl=b&65535;return((al*bl)+(((ah*bl+al*bh)<<16)>>>0)|0);};
+  if(!Math.trunc)Math.trunc=function(x){return x<0?Math.ceil(x):Math.floor(x);};
+  if(!Math.log2)Math.log2=function(x){return Math.log(x)/Math.LN2;};
+  if(!Math.log10)Math.log10=function(x){return Math.log(x)/Math.LN10;};
+  if(!Math.cbrt)Math.cbrt=function(x){return x<0?-Math.pow(-x,1/3):Math.pow(x,1/3);};
+  if(!Math.tanh)Math.tanh=function(x){var a=Math.exp(x),b=Math.exp(-x);return a===Infinity?1:b===Infinity?-1:(a-b)/(a+b);};
+  if(!Number.isFinite)Number.isFinite=function(v){return typeof v==='number'&&isFinite(v);};
+  if(!Number.isNaN)Number.isNaN=function(v){return v!==v;};
+  if(!Array.isArray)Array.isArray=function(a){return Object.prototype.toString.call(a)==='[object Array]';};
   if(!Object.assign)Object.assign=function(t){for(var i=1;i<arguments.length;i++){var s=arguments[i];for(var k in s)if(Object.prototype.hasOwnProperty.call(s,k))t[k]=s[k];}return t;};
   if(!window.performance)window.performance={};
   if(!performance.now)performance.now=function(){return +new Date();};
