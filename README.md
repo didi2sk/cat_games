@@ -13,3 +13,6 @@ Fullscreen HTML/JS games for cats. Open `index.html` (or the GitHub Pages site) 
 - `fireflies/` – a moonlit night meadow full of blinking fireflies. Tap one to catch it; it flies into the jar, and when the jar has 10 it bursts open in a shower of light. Crickets and an occasional owl for atmosphere.
 
 In every game: `F` or double-click = fullscreen. Sound starts after the first tap/key press (browser rule).
+
+## Old tablets (Android 4.x)
+GitHub Pages needs HTTPS, which Android 4.0 cannot open. Download `cat_games_legacy.zip`, unzip it on the tablet and open `index.html` from the unzipped folder in the browser (works offline via file://). The `legacy/` folder is generated from the normal games by `legacy/build.js` (Babel to ES5 plus shims in `legacy/poly.js`). Fullscreen and sound may not work on very old browsers.
